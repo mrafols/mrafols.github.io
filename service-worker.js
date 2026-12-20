@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marc-rafols-portfolio-v2';
+const CACHE_NAME = 'marc-rafols-portfolio-v3';
 const urlsToCache = [
   '/',
   '/index.html',
@@ -156,7 +156,7 @@ self.addEventListener('push', event => {
 });
 
 // Notification Click
-self.addEventListener('notificationclick', event => {
+event => {
   event.notification.close();
   
   if (event.action === 'explore') {
@@ -184,5 +184,3 @@ async function updatePortfolio() {
   // Placeholder for periodic updates
   console.log('Periodic sync: Update portfolio');
 }
-
-

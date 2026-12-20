@@ -4,8 +4,8 @@
   "description": "Portfolio de Marc Ràfols Ibáñez, Site Reliability Engineer especializado en IA aplicada a Terraform e infraestructura.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f5fb",
-  "theme_color": "#6c63ff",
+  "background_color": "#f7f8fc",
+  "theme_color": "#5b55d9",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -46,5 +46,3 @@
   "scope": "/",
   "prefer_related_applications": false
 }
-
-
