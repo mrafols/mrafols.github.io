@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marc-rafols-portfolio-v3';
+const CACHE_NAME = 'marc-rafols-portfolio-v4';
 const urlsToCache = [
   '/',
   '/index.html',
