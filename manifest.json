@@ -35,9 +35,9 @@
   ],
   "screenshots": [
     {
-      "src": "assets/img/hero-bg.jpg",
+      "src": "assets/img/hero-bg.webp",
       "sizes": "1600x1200",
-      "type": "image/jpeg"
+      "type": "image/webp"
     }
   ],
   "categories": ["business", "productivity", "portfolio"],

@@ -547,7 +547,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background: url('assets/img/hero-bg.jpg') center/cover no-repeat;
+    background: url('assets/img/hero-bg.webp') center/cover no-repeat;
     opacity: 0.02;
     z-index: -1;
 }

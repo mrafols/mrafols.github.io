@@ -1,4 +1,5 @@
-const CACHE_NAME = 'marc-rafols-portfolio-v4';
+const CACHE_NAME = 'marc-rafols-portfolio-v5';
+const NAVIGATION_NETWORK_TIMEOUT_MS = 1500;
 const urlsToCache = [
   '/',
   '/index.html',
@@ -8,7 +9,7 @@ const urlsToCache = [
   '/assets/fonts/inter-latin.woff2',
   '/assets/fonts/firacode-latin.woff2',
   '/assets/img/illustrated-avatar.webp',
-  '/assets/img/hero-bg.jpg',
+  '/assets/img/hero-bg.webp',
   '/assets/img/apple-touch-icon.png',
   '/assets/img/favicon-32x32.png',
   '/assets/img/companies/hornetsecurity.png',
@@ -61,18 +62,30 @@ function isCacheable(response) {
   return response && response.ok && response.type === 'basic';
 }
 
-// Documents: network first so content updates show up, with the cached page as fallback.
+// Prefer fresh documents, but show the cached page if the network is slow.
 async function networkFirst(request) {
   const cache = await caches.open(CACHE_NAME);
-  try {
-    const response = await fetch(request);
+  const cached = await cache.match(request) || await cache.match('/index.html');
+  let timeoutId;
+  const network = fetch(request).then(response => {
     if (isCacheable(response)) {
       cache.put(request, response.clone());
     }
     return response;
+  });
+
+  try {
+    const timeout = new Promise(resolve => {
+      timeoutId = setTimeout(() => resolve(null), NAVIGATION_NETWORK_TIMEOUT_MS);
+    });
+    const response = await Promise.race([network, timeout]);
+    if (response) return response;
+    if (cached) return cached;
+    return await network;
   } catch (err) {
-    const cached = await cache.match(request);
     return cached || cache.match('/index.html');
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
