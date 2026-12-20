@@ -50,13 +50,6 @@ function setLanguage(lang) {
     });
 }
 
-// ==================== Theme Management ====================
-// Theme is fixed to dark mode
-function setTheme() {
-    // Always use dark theme
-    document.documentElement.setAttribute('data-theme', 'dark');
-}
-
 // ==================== Navigation ====================
 const navbar = document.getElementById('navbar');
 const hamburger = document.getElementById('hamburger');
@@ -88,8 +81,9 @@ window.addEventListener('scroll', () => {
 
 // Mobile menu toggle
 hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('active');
-    navMenu.classList.toggle('active');
+    const isExpanded = hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active', isExpanded);
+    hamburger.setAttribute('aria-expanded', String(isExpanded));
 });
 
 // Close mobile menu when clicking a link
@@ -97,6 +91,7 @@ navLinks.forEach(link => {
     link.addEventListener('click', () => {
         hamburger.classList.remove('active');
         navMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
     });
 });
 
@@ -181,6 +176,14 @@ style.textContent = `
     
     [data-aos].aos-animate {
         transform: translate(0, 0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        [data-aos] {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
     }
 `;
 document.head.appendChild(style);
@@ -548,9 +551,6 @@ function showToast(message) {
 
 // ==================== Initialize Everything ====================
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize theme (always dark)
-    setTheme();
-    
     // Initialize language
     setLanguage(currentLang);
     

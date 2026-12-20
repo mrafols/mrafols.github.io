@@ -1,13 +1,13 @@
 # Marc Ràfols Ibáñez - Portfolio Profesional
 
-Portfolio profesional bilingüe (Español/Inglés) de Marc Ràfols Ibáñez, DevOps Engineer & Scrum Master. Diseño moderno, interactivo y completamente responsive. Implementado como Progressive Web App (PWA) con soporte para instalación en dispositivos.
+Portfolio profesional bilingüe (Español/Inglés) de Marc Ràfols Ibáñez, Site Reliability Engineer especializado en IA aplicada a infraestructura y automatización. Diseño responsive e instalable como Progressive Web App (PWA).
 
 ## 🚀 Características
 
 ### Diseño y UX
 - **Diseño Moderno**: Interfaz limpia con efectos glassmorphism y gradientes
 - **Responsive**: Optimizado para todos los dispositivos (móvil, tablet, desktop)
-- **Dark Mode**: Diseño elegante en modo oscuro permanente
+- **Paleta clara**: Colores y metadatos de tema coherentes
 - **Animaciones Suaves**: Transiciones y efectos visuales elegantes
 - **Parallax Effect**: Efecto parallax en la sección hero
 - **Tilt Cards**: Efecto 3D en tarjetas al pasar el mouse
@@ -20,14 +20,13 @@ Portfolio profesional bilingüe (Español/Inglés) de Marc Ràfols Ibáñez, Dev
 - **Service Worker**: Cache offline para acceso sin conexión
 - **Smooth Scroll**: Navegación suave entre secciones
 - **Active Section Highlighting**: Resaltado de sección activa en navbar
-- **Contact Form**: Formulario de contacto funcional
-- **Copy to Clipboard**: Copia email con Ctrl/Cmd + Click
+- **Contacto directo**: Enlaces de email, LinkedIn y GitHub
 - **Stats Counter**: Animación de contadores en sección About
 - **Lazy Loading**: Carga optimizada de imágenes
 - **Easter Egg**: Código Konami secreto 🎮
 
 ### Rendimiento
-- **Optimizado**: CSS minificado y JavaScript modular
+- **Recursos locales**: Fuentes Inter y Fira Code autoalojadas
 - **Cache Strategy**: Network-first con fallback a cache
 - **Preload Critical Assets**: Precarga de recursos críticos
 - **Intersection Observer**: Detección eficiente de elementos visibles
@@ -67,12 +66,12 @@ mrafols.github.io/
 - **JavaScript (Vanilla)**: Sin dependencias externas
 - **PWA**: Service Worker, Web App Manifest
 - **Font Awesome**: Iconos
-- **Google Fonts**: Inter y Fira Code
+- **Fuentes locales**: Inter y Fira Code (woff2)
 
 ## 🎨 Personalización
 
 ### Colores
-Los colores se definen mediante variables CSS en `:root` y `[data-theme="dark"]`:
+Los colores se definen mediante variables CSS en `:root`:
 
 ```css
 :root {
