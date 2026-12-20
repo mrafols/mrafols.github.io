@@ -156,7 +156,7 @@ self.addEventListener('push', event => {
 });
 
 // Notification Click
-event => {
+self.addEventListener('notificationclick', event => {
   event.notification.close();
   
   if (event.action === 'explore') {
