@@ -54,7 +54,7 @@
     <!-- Critical image (LCP) and styles. Fonts are self-hosted in styles.css. -->
     <link rel="preload" as="image" href="assets/img/illustrated-avatar.webp" fetchpriority="high">
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin.woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
     <!-- Icons: Font Awesome Free 6.4.0 — https://fontawesome.com/license/free (Icons: CC BY 4.0) -->
@@ -81,6 +81,7 @@
     <aside class="side-dock" aria-label="Navegación principal">
         <a href="#home" class="dock-logo" aria-label="Inicio">MR</a>
         <a href="#home" class="nav-link" data-aria-es="Inicio" data-aria-en="Home" aria-label="Inicio"><svg class="icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg></a>
+        <a href="#ai-work" class="nav-link dock-ai" data-aria-es="Casos de IA" data-aria-en="AI case studies" aria-label="Casos de IA"><span aria-hidden="true" data-es="IA" data-en="AI">IA</span></a>
         <a href="#about" class="nav-link" data-aria-es="Sobre mí" data-aria-en="About" aria-label="Sobre mí"><svg class="icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"/></svg></a>
         <a href="#experience" class="nav-link" data-aria-es="Experiencia" data-aria-en="Experience" aria-label="Experiencia"><svg class="icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M184 48H328c4.4 0 8 3.6 8 8V96H176V56c0-4.4 3.6-8 8-8zm-56 8V96H64C28.7 96 0 124.7 0 160v96H192 320 512V160c0-35.3-28.7-64-64-64H384V56c0-30.9-25.1-56-56-56H184c-30.9 0-56 25.1-56 56zM512 288H320v32c0 17.7-14.3 32-32 32H224c-17.7 0-32-14.3-32-32V288H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V288z"/></svg></a>
         <a href="#skills" class="nav-link" data-aria-es="Habilidades" data-aria-en="Skills" aria-label="Habilidades"><svg class="icon" viewBox="0 0 640 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></svg></a>
@@ -98,6 +99,7 @@
             <a href="#" class="logo">M<span class="logo-accent">R</span></a>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="#home" class="nav-link" data-es="Inicio" data-en="Home">Inicio</a></li>
+                <li><a href="#ai-work" class="nav-link" data-es="Casos de IA" data-en="AI case studies">Casos de IA</a></li>
                 <li><a href="#about" class="nav-link" data-es="Sobre mí" data-en="About">Sobre mí</a></li>
                 <li><a href="#experience" class="nav-link" data-es="Experiencia" data-en="Experience">Experiencia</a></li>
                 <li><a href="#skills" class="nav-link" data-es="Habilidades" data-en="Skills">Habilidades</a></li>
@@ -117,61 +119,62 @@
     <section id="home" class="hero" aria-labelledby="hero-heading">
         <div class="hero-bg"></div>
         <div class="hero-spotlight" id="hero-spotlight" aria-hidden="true"></div>
-        <span class="doodle doodle-circle" style="width:90px;height:90px;top:12%;left:6%;" aria-hidden="true"></span>
-        <span class="doodle doodle-triangle" style="top:20%;right:10%;" aria-hidden="true"></span>
-        <span class="doodle doodle-dot" style="bottom:18%;left:12%;" aria-hidden="true"></span>
-        <span class="doodle doodle-plus" style="bottom:25%;right:6%;" aria-hidden="true">+</span>
         <div class="hero-content">
             <div class="hero-text">
-                <p class="hero-greeting" data-es="Hola, soy" data-en="Hi, I'm">Hola, soy</p>
                 <h1 class="hero-name" id="hero-heading">Marc <span class="highlight">Ràfols Ibáñez</span></h1>
-                <h2 class="hero-title" data-es="Site Reliability Engineer · IA aplicada a infraestructura" data-en="Site Reliability Engineer · AI for Infrastructure">
-                    Site Reliability Engineer · IA aplicada a infraestructura
-                </h2>
-                <p class="hero-description" data-es="Aplico IA como apoyo a la automatización de infraestructura con Terraform y a tareas SRE: análisis de logs e incidencias, scripts, runbooks y documentación operativa. Los flujos con LLM y agentes están en fase de prototipo; mantengo revisión humana sobre los cambios y decisiones. Experiencia en AWS, Ansible, Jenkins y Datadog." data-en="I apply AI to support Terraform infrastructure automation and SRE work: log and incident analysis, scripts, runbooks and operational documentation. LLM- and agent-based workflows are at the prototype stage; changes and decisions remain subject to human review. Experience with AWS, Ansible, Jenkins and Datadog.">
-                    Aplico IA como apoyo a la automatización de infraestructura con Terraform y a tareas SRE: análisis de logs e incidencias, scripts, runbooks y documentación operativa. Los flujos con LLM y agentes están en fase de prototipo; mantengo revisión humana sobre los cambios y decisiones. Experiencia en AWS, Ansible, Jenkins y Datadog.
-                </p>
-                <ul class="hero-tags" aria-label="Especialidades principales">
-                    <li data-es="IA aplicada a SRE" data-en="AI for SRE">IA aplicada a SRE</li>
-                    <li data-es="IaC & Terraform" data-en="IaC & Terraform">IaC & Terraform</li>
-                    <li data-es="Alta carga &amp; producción" data-en="High traffic &amp; production">Alta carga &amp; producción</li>
-                    <li data-es="Equipos &amp; formación" data-en="Teams &amp; training">Equipos &amp; formación</li>
-                </ul>
+                <h2 class="hero-title" data-es="SRE especializado en IA para infraestructura y operaciones" data-en="SRE specializing in AI for infrastructure and operations">SRE especializado en IA para infraestructura y operaciones</h2>
+                <p class="hero-description" data-es="En Leadtech uso IA para preparar cambios de Terraform, analizar incidencias y mantener guías operativas. Las decisiones y los cambios pasan por revisión humana." data-en="At Leadtech I use AI to draft Terraform changes, analyze incidents and maintain runbooks. Decisions and changes go through human review.">En Leadtech uso IA para preparar cambios de Terraform, analizar incidencias y mantener guías operativas. Las decisiones y los cambios pasan por revisión humana.</p>
                 <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary" data-es="Contáctame" data-en="Contact Me">Contáctame</a>
+                    <a href="#ai-work" class="btn btn-primary" data-es="Ver el caso de Terraform" data-en="See the Terraform case study">Ver el caso de Terraform</a>
                     <a href="#experience" class="btn btn-secondary" data-es="Ver experiencia" data-en="View experience">Ver experiencia</a>
-                    <a href="https://www.linkedin.com/in/marcrafols" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-es="LinkedIn" data-en="LinkedIn">LinkedIn</a>
                 </div>
-                <p class="hero-scroll-hint">
-                    <svg class="icon" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
-                    <span data-es="Desliza para ver más" data-en="Scroll down for more">Desliza para ver más</span>
-                </p>
             </div>
             <div class="hero-image">
                 <div class="profile-wrapper">
                     <div class="hero-blob" aria-hidden="true"></div>
                     <img src="assets/img/illustrated-avatar.webp" alt="Marc Ràfols Ibáñez" class="profile-img" width="800" height="800" fetchpriority="high">
                     <div class="profile-ring"></div>
-                    <div class="terminal-card" aria-hidden="true">
-                        <div class="terminal-bar">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                            <span class="terminal-title">sre-agent.sh</span>
-                        </div>
-                        <pre class="terminal-body"><code><span class="t-prompt">$</span> whoami
-<span class="t-out">marc · sre / ai & automation</span>
-<span class="t-prompt">$</span> terraform plan
-<span class="t-out">+ 0 to apply<span class="t-blink">▍</span></span>
-<span class="t-prompt">$</span> ai-agent --review incident.md
-<span class="t-ok">✔ guardrails ok · human approval required</span></code></pre>
-                    </div>
                 </div>
             </div>
         </div>
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
+    </section>
+
+    <section id="ai-work" class="ai-work" aria-labelledby="ai-work-heading" tabindex="-1">
+        <div class="container">
+            <h2 class="section-title" id="ai-work-heading" data-es="IA aplicada a SRE" data-en="AI in SRE practice">IA aplicada a SRE</h2>
+            <article class="ai-feature" aria-labelledby="terraform-case-heading">
+                <div>
+                    <h3 id="terraform-case-heading" data-es="Automatización con Terraform" data-en="Terraform automation">Automatización con Terraform</h3>
+                    <p data-es="Uso la IA para preparar borradores de cambios en infraestructura como código. El plan de Terraform permite revisar qué se modificaría antes de aplicar el cambio." data-en="I use AI to draft infrastructure-as-code changes. The Terraform plan makes it possible to review the intended changes before applying them.">Uso la IA para preparar borradores de cambios en infraestructura como código. El plan de Terraform permite revisar qué se modificaría antes de aplicar el cambio.</p>
+                    <h4 data-es="Decisión de revisión" data-en="Review decision">Decisión de revisión</h4>
+                    <p data-es="En este ejemplo, la IA propone aumentar la retención de logs y renombrar el grupo. El plan revela que el renombrado lo reemplazaría. Descarto ese cambio y conservo el nombre para actualizar solo la retención de 14 a 30 días." data-en="In this example, AI suggests extending log retention and renaming the log group. The plan reveals that the rename would replace it. I discard the rename and keep the existing name so only the retention period changes, from 14 to 30 days.">En este ejemplo, la IA propone aumentar la retención de logs y renombrar el grupo. El plan revela que el renombrado lo reemplazaría. Descarto ese cambio y conservo el nombre para actualizar solo la retención de 14 a 30 días.</p>
+                </div>
+                <figure class="ai-plan">
+                    <figcaption data-es="Extracto ilustrativo de terraform plan" data-en="Illustrative terraform plan excerpt">Extracto ilustrativo de terraform plan</figcaption>
+                    <p class="ai-plan-label" data-es="Propuesta descartada" data-en="Rejected proposal">Propuesta descartada</p>
+                    <pre><code><span class="ai-plan-rejected">-/+ aws_cloudwatch_log_group.api</span>
+      name = "/demo/api" -&gt; "/demo/api-v2"
+      # forces replacement</code></pre>
+                    <p class="ai-plan-label" data-es="Plan tras la revisión" data-en="Plan after review">Plan tras la revisión</p>
+                    <pre><code><span class="ai-plan-accepted">  ~ aws_cloudwatch_log_group.api</span>
+      retention_in_days = 14 -&gt; 30
+
+Plan: 0 to add, 1 to change, 0 to destroy.</code></pre>
+                </figure>
+            </article>
+            <div class="ai-examples">
+                <article>
+                    <h3 data-es="Triaje de logs y alertas" data-en="Log and alert triage">Triaje de logs y alertas</h3>
+                    <p data-es="La IA ayuda a ordenar las señales y a plantear hipótesis. Si aparecen errores 5xx tras un despliegue, contrasto esa hipótesis con las métricas y la cronología antes de decidir cómo actuar." data-en="AI helps organize signals and suggest hypotheses. If 5xx errors appear after a deployment, I check that hypothesis against the metrics and timeline before deciding how to respond.">La IA ayuda a ordenar las señales y a plantear hipótesis. Si aparecen errores 5xx tras un despliegue, contrasto esa hipótesis con las métricas y la cronología antes de decidir cómo actuar.</p>
+                </article>
+                <article>
+                    <h3 data-es="Runbooks y documentación" data-en="Runbooks and documentation">Runbooks y documentación</h3>
+                    <p data-es="A partir de notas operativas, la IA ayuda a preparar una guía para responder a una alerta. Reviso los pasos de diagnóstico y cuándo escalar antes de compartirla." data-en="Starting with operational notes, AI helps draft a guide for responding to an alert. I review the diagnostic steps and escalation criteria before sharing it.">A partir de notas operativas, la IA ayuda a preparar una guía para responder a una alerta. Reviso los pasos de diagnóstico y cuándo escalar antes de compartirla.</p>
+                </article>
+                <article>
+                    <h3 data-es="Prototipos con LLM y agentes" data-en="LLM and agent prototypes">Prototipos con LLM y agentes</h3>
+                    <p data-es="Exploro modelos de lenguaje y agentes como apoyo al trabajo operativo. En estas pruebas, la revisión humana forma parte del flujo." data-en="I explore language models and agents to support operations. Human review is part of these experimental workflows.">Exploro modelos de lenguaje y agentes como apoyo al trabajo operativo. En estas pruebas, la revisión humana forma parte del flujo.</p>
+                </article>
             </div>
         </div>
     </section>
@@ -795,7 +798,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script src="script.js" defer></script>
+    <script src="script.js?v=7" defer></script>
 </body>
 </html>
 

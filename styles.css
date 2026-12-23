@@ -536,8 +536,7 @@ body {
 
 /* ==================== Hero Section ==================== */
 .hero {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: min(84svh, 720px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -584,15 +583,6 @@ body {
     z-index: 1;
 }
 
-.hero-greeting {
-    font-size: 1.2rem;
-    color: var(--accent-red);
-    margin-bottom: var(--spacing-xs);
-    font-family: 'Fira Code', monospace;
-    font-weight: 600;
-    animation: fadeInUp 0.8s ease;
-}
-
 .hero-name {
     font-size: clamp(2.5rem, 8vw, 4.5rem);
     font-weight: 800;
@@ -600,7 +590,6 @@ body {
     letter-spacing: -0.045em;
     margin-bottom: var(--spacing-sm);
     color: var(--text-primary);
-    animation: fadeInUp 0.8s ease 0.2s both;
 }
 
 .hero-name .highlight {
@@ -626,7 +615,6 @@ body {
     font-weight: 700;
     color: var(--text-secondary);
     margin-bottom: var(--spacing-md);
-    animation: fadeInUp 0.8s ease 0.4s both;
 }
 
 .hero-description {
@@ -634,28 +622,7 @@ body {
     color: var(--text-secondary);
     margin-bottom: var(--spacing-md);
     line-height: 1.8;
-    animation: fadeInUp 0.8s ease 0.6s both;
     max-width: 560px;
-}
-
-.hero-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-xs);
-    list-style: none;
-    margin: 0 0 var(--spacing-md);
-    padding: 0;
-    animation: fadeInUp 0.8s ease 0.65s both;
-}
-
-.hero-tags li {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-color);
-    background: rgba(255, 255, 255, 0.82);
 }
 
 .btn:focus-visible {
@@ -668,7 +635,6 @@ body {
     align-items: center;
     gap: var(--spacing-sm);
     flex-wrap: wrap;
-    animation: fadeInUp 0.8s ease 0.8s both;
 }
 
 .btn {
@@ -728,21 +694,11 @@ body {
     box-shadow: var(--shadow-md);
 }
 
-.hero-scroll-hint {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
 .hero-image {
     display: flex;
     justify-content: center;
     align-items: center;
     position: relative;
-    animation: fadeIn 1s ease 1s both;
 }
 
 .profile-wrapper {
@@ -793,105 +749,9 @@ body {
     animation: none;
 }
 
-.scroll-indicator {
-    position: absolute;
-    bottom: var(--spacing-md);
-    left: 50%;
-    transform: translateX(-50%);
-    animation: bounce 2s infinite;
-}
-
-.mouse {
-    width: 25px;
-    height: 40px;
-    border: 2px solid var(--text-muted);
-    border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    padding-top: 8px;
-}
-
-.wheel {
-    width: 3px;
-    height: 8px;
-    background: var(--text-muted);
-    border-radius: 2px;
-    animation: scroll 1.5s infinite;
-}
-
-/* ==================== Terminal Card ==================== */
-.terminal-card {
-    position: absolute;
-    bottom: -30px;
-    right: -60px;
-    width: 235px;
-    background: var(--bg-card);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-    z-index: 3;
-    transform: rotate(-2deg);
-    animation: fadeIn 1s ease 1.2s both, floatCard 6s ease-in-out infinite;
-}
-
-@keyframes floatCard {
-    0%, 100% { transform: rotate(-2deg) translateY(0); }
-    50% { transform: rotate(-2deg) translateY(-8px); }
-}
-
-.terminal-bar {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.55rem 0.75rem;
-    background: #f4f5fb;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.terminal-bar .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.terminal-bar .dot.red { background: var(--accent-red); }
-.terminal-bar .dot.yellow { background: var(--accent-yellow); }
-.terminal-bar .dot.green { background: var(--accent-teal); }
-
-.terminal-title {
-    margin-left: 0.5rem;
+.side-dock .dock-ai {
     font-family: 'Fira Code', monospace;
-    font-size: 0.7rem;
-    color: var(--text-muted);
-}
-
-.terminal-body {
-    margin: 0;
-    padding: 0.75rem 0.9rem 0.9rem;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.66rem;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    white-space: pre-wrap;
-    text-align: left;
-}
-
-.t-prompt { color: var(--accent-purple); font-weight: 700; }
-.t-out { color: var(--text-muted); }
-.t-ok { color: var(--accent-teal); font-weight: 600; }
-.t-blink { animation: blink 1s step-start infinite; }
-
-@keyframes blink { 50% { opacity: 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-    .terminal-card { animation: none !important; }
-    .t-blink { animation: none !important; }
-}
-
-@media (max-width: 968px) {
-    .terminal-card {
-        position: static;
-        margin: var(--spacing-md) auto 0;
-        right: auto;
-        bottom: auto;
-        transform: none;
-        animation: fadeIn 1s ease 1.2s both;
-    }
+    font-weight: 700;
 }
 
 /* ==================== Common Section Styles ==================== */
@@ -1295,7 +1155,7 @@ section {
 
 .education-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: var(--spacing-md);
 }
 
@@ -1509,26 +1369,100 @@ section {
     box-shadow: var(--shadow-md);
 }
 
-/* ==================== Animations ==================== */
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-@keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
+/* ==================== Applied AI Cases ==================== */
+.ai-work {
+    scroll-margin-top: 82px;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
 }
 
-@keyframes bounce {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-10px); }
+.ai-work .section-title {
+    color: inherit;
+    text-align: left;
 }
 
-@keyframes scroll {
-    0% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 0; transform: translateY(10px); }
+.ai-work .section-title::after {
+    left: 0;
+    transform: none;
+    background: #9da5ff;
+}
+
+.ai-feature,
+.ai-examples {
+    display: grid;
+    gap: clamp(1rem, 3vw, 2rem);
+}
+
+.ai-feature {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+}
+
+.ai-feature h3 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+}
+
+.ai-work h4 {
+    margin: 1.25rem 0 0.35rem;
+}
+
+.ai-work article p {
+    color: var(--text-muted-on-dark);
+}
+
+.ai-plan,
+.ai-examples article {
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--bg-dark-soft);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+}
+
+.ai-plan figcaption {
+    font-weight: 700;
+}
+
+.ai-plan .ai-plan-label {
+    margin-top: 0.9rem;
+    color: var(--text-on-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ai-plan pre {
+    margin-top: 0.4rem;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-dark);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.82rem;
+}
+
+.ai-plan-rejected { color: #ffb6bc; }
+.ai-plan-accepted { color: #9ee4d7; }
+
+.ai-examples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(1rem, 3vw, 2rem);
+}
+
+.ai-examples h3 {
+    font-size: 1.06rem;
+    margin-bottom: 0.45rem;
+}
+
+@media (max-width: 768px) {
+    .ai-feature,
+    .ai-examples {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .scroll-indicator, .profile-ring { animation: none !important; }
     .profile-wrapper:hover .profile-img { transform: none; }
 }
 
@@ -1541,15 +1475,14 @@ section {
 
     .hero-content { grid-template-columns: 1fr; text-align: center; }
     .hero-description { margin-left: auto; margin-right: auto; }
-    .hero-image { order: -1; }
-    .profile-wrapper { max-width: 280px; }
+    .profile-wrapper { max-width: 220px; }
     .hero-cta { justify-content: center; }
-    .hero-tags { justify-content: center; }
 
     .about-content { grid-template-columns: 1fr; text-align: center; }
     .about-avatar-wrap { order: -1; }
 
-    .contact-content { grid-template-columns: 1fr; }
+    .contact-content { grid-template-columns: minmax(0, 1fr); }
+    .contact-details { min-width: 0; overflow-wrap: anywhere; }
     .contact { margin: 0 var(--spacing-sm); border-radius: var(--radius-lg); }
 }
 
@@ -1558,14 +1491,20 @@ section {
         --spacing-xl: 4rem;
         --spacing-lg: 3rem;
     }
+}
+
+@media (max-width: 992px) {
+    .hero { padding-top: max(6rem, var(--spacing-xl)); }
 
     .nav-menu {
-        position: fixed;
-        top: 70px;
+        position: absolute;
+        top: 100%;
         right: -100%;
+        visibility: hidden;
         width: 100%;
         max-width: 300px;
-        height: calc(100vh - 70px);
+        height: calc(100dvh - 70px);
+        overflow-y: auto;
         flex-direction: column;
         background: var(--bg-card);
         padding: var(--spacing-md);
@@ -1576,7 +1515,7 @@ section {
         box-shadow: var(--shadow-lg);
     }
 
-    .nav-menu.active { right: 0; }
+    .nav-menu.active { right: 0; visibility: visible; }
 
     .hamburger { display: flex; z-index: 1001; }
 
@@ -1589,20 +1528,23 @@ section {
     .nav-container { align-items: center; }
 }
 
-@media (min-width: 993px) {
-    .hamburger { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu { transition: none; }
 }
 
 @media (max-width: 480px) {
     .about-stats { grid-template-columns: 1fr; }
+    .education-item, .contact-item, .contact-cta { padding: var(--spacing-sm); }
     .skill-category { flex-basis: 100%; max-width: 100%; }
     .btn { padding: 0.85rem 1.6rem; font-size: 0.9rem; }
 }
 
 /* ==================== Print Styles ==================== */
 @media print {
-    .controls, .navbar, .side-dock, .scroll-indicator, .contact-cta, .aurora-backdrop, .scroll-progress {
+    .controls, .navbar, .side-dock, .contact-cta, .aurora-backdrop, .scroll-progress {
         display: none;
     }
     body { background: white; color: black; }
+    .ai-work, .ai-work .section-title, .ai-work article p, .ai-plan, .ai-plan pre,
+    .ai-plan pre span, .ai-examples article { background: white; color: black; }
 }
