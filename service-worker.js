@@ -1,9 +1,9 @@
-const CACHE_NAME = 'marc-rafols-portfolio-v5';
+const CACHE_NAME = 'marc-rafols-portfolio-v6';
 const NAVIGATION_NETWORK_TIMEOUT_MS = 1500;
 const urlsToCache = [
   '/',
   '/index.html',
-  '/styles.css',
+  '/styles.css?v=6',
   '/script.js',
   '/manifest.json',
   '/assets/fonts/inter-latin.woff2',
